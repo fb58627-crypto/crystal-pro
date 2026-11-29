@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#176b50">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<meta name="description" content="Crystal Pro business manager">
+<link rel="manifest" href="./manifest.webmanifest">
+<title>Crystal Pro</title>
+<style>
+:root{--bg:#f4f3ed;--paper:#fffefa;--ink:#202923;--muted:#788179;--line:#e6e7df;--green:#176b50;--green2:#e7f1eb;--lime:#d7ed83;--red:#b94a3b;--redbg:#f8eae6;--amber:#9a6a1b;--amberbg:#f7f0df;--shadow:0 8px 24px #2029230a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;padding-bottom:90px}
+header{max-width:1050px;margin:auto;padding:25px 20px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:11px}.mark{width:38px;height:38px;border-radius:12px;background:var(--green);color:white;display:grid;place-items:center;font-weight:900;font-size:18px;letter-spacing:-1px}
+.brand strong{display:block;font-size:18px;letter-spacing:-.5px}.brand small{color:var(--muted);font-size:11px;letter-spacing:1.3px;text-transform:uppercase}
+.header-right{font-size:12px;color:var(--muted);text-align:right}
+main{max-width:1050px;margin:auto;padding:0 20px 30px}
+.page{display:none}.page.active{display:block}
+.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:1.5px;color:var(--muted);font-weight:800;margin:12px 0 9px}
+h1{font-size:28px;letter-spacing:-1px;margin:0 0 5px}h2{font-size:17px;letter-spacing:-.3px;margin:0}h3{font-size:14px;margin:17px 0 8px}
+.sub{color:var(--muted);font-size:13px;margin:0 0 17px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin:16px 0}
+.metric{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:15px;min-height:96px;box-shadow:var(--shadow)}
+.metric small{display:block;color:var(--muted);font-size:11px;font-weight:750;text-transform:uppercase;letter-spacing:.6px}
+.metric strong{display:block;font-size:23px;letter-spacing:-.8px;margin-top:9px;overflow-wrap:anywhere}
+.metric.green strong{color:var(--green)}.metric.red strong{color:var(--red)}.metric.amber strong{color:var(--amber)}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:17px;margin:12px 0;box-shadow:var(--shadow)}
+.panelhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+button{font:inherit;border:0;border-radius:11px;padding:10px 13px;font-weight:750;cursor:pointer;transition:transform .12s,filter .12s}
+button:active{transform:scale(.98)}button.primary{background:var(--green);color:white}button.soft{background:#eff0e9;color:var(--ink)}button.lime{background:var(--lime);color:#28321d}button.danger{background:var(--redbg);color:var(--red)}button.tiny{padding:7px 9px;font-size:12px}
+.nav{position:fixed;z-index:5;bottom:0;left:0;right:0;background:#fffefaed;backdrop-filter:blur(14px);border-top:1px solid var(--line);display:flex;justify-content:center;padding:7px 5px calc(7px + env(safe-area-inset-bottom));gap:4px}
+.nav button{flex:1;max-width:145px;background:transparent;color:var(--muted);padding:7px 3px;font-size:11px;border-radius:10px}
+.nav button span{display:block;font-size:18px;line-height:1.2;margin-bottom:2px}.nav button.active{background:var(--green2);color:var(--green)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.muted{color:var(--muted);font-size:12px}
+.list{display:grid;gap:8px}.item{border:1px solid var(--line);border-radius:13px;padding:12px;background:#fff}
+.itemtop{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.itemname{font-weight:800}.itemmeta{font-size:12px;color:var(--muted);margin-top:3px}.amount{font-weight:850;white-space:nowrap}
+.tag{display:inline-flex;border-radius:30px;padding:4px 8px;font-size:10px;font-weight:850;letter-spacing:.3px;background:#eff0e9;color:#606b61;margin-top:7px}
+.tag.green{background:var(--green2);color:var(--green)}.tag.red{background:var(--redbg);color:var(--red)}.tag.amber{background:var(--amberbg);color:var(--amber)}
+.itemactions{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.itemactions button{font-size:11px;padding:7px 9px;background:#f0f1eb;color:#455047}.itemactions button.good{background:var(--green2);color:var(--green)}
+.empty{padding:22px 8px;text-align:center;color:var(--muted);font-size:13px}
+form{display:grid;gap:9px}label{font-size:12px;font-weight:750;color:#58645a;display:block}input,select,textarea{width:100%;padding:11px 12px;border:1px solid #dfe2d8;border-radius:10px;background:#fffefa;color:var(--ink);font:inherit;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--green);box-shadow:0 0 0 3px #176b5018}textarea{min-height:65px;resize:vertical}
+.fieldgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.formactions{display:flex;gap:8px;margin-top:5px}.formactions button{flex:1}
+.hidden{display:none!important}.filters{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:11px}.filters button{background:#eff0e9;color:#687269;font-size:12px;padding:8px 11px}.filters button.active{background:var(--ink);color:white}
+.balance{background:var(--ink);color:white;border-radius:19px;padding:20px;display:flex;justify-content:space-between;gap:15px;align-items:center}.balance small{color:#bdc7be;font-size:11px;text-transform:uppercase;letter-spacing:1px;font-weight:800}.balance strong{font-size:30px;letter-spacing:-1px;display:block;margin-top:4px}.balance p{color:#bdc7be;font-size:11px;margin:4px 0 0}.balance .balancepill{background:#ffffff17;padding:7px 10px;border-radius:30px;font-size:11px;color:#e0e8df;white-space:nowrap}
+.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.weekday{text-align:center;color:var(--muted);font-size:10px;font-weight:800;padding:5px}.calday{min-height:48px;background:#f2f2ec;border-radius:9px;padding:6px 2px;text-align:center;font-size:12px;color:var(--ink)}.calday.dim{opacity:.35}.calday.selected{outline:2px solid var(--green);background:var(--green2)}.calday.today{font-weight:900}.caldot{width:5px;height:5px;background:var(--green);border-radius:50%;margin:3px auto 0}
+.notice{border-radius:13px;padding:12px;background:var(--green2);color:var(--green);font-size:13px;margin:12px 0}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+.modalback{position:fixed;inset:0;background:#18221dcc;z-index:20;display:none;align-items:flex-end;justify-content:center;padding:12px}.modalback.open{display:flex}.modal{background:var(--paper);border-radius:20px 20px 16px 16px;padding:18px;width:min(100%,560px);max-height:90vh;overflow:auto}
+.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.history-summary{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.history-stat{background:#f2f2ec;border-radius:11px;padding:10px}
+.history-stat small{display:block;color:var(--muted);font-size:10px;font-weight:800;text-transform:uppercase}
+.history-stat strong{display:block;margin-top:4px;font-size:16px}
+.history-row{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:11px 0;border-top:1px solid var(--line)}
+.history-row small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+
+@media(max-width:700px){header{padding:19px 15px 13px}main{padding:0 13px 25px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.metric{padding:13px;min-height:88px}.metric strong{font-size:21px}.panel{padding:14px}.split{grid-template-columns:1fr}.header-right{font-size:10px}.balance{padding:17px}.balance strong{font-size:26px}.nav button{font-size:10px}}
+@media(min-width:701px){body{padding-bottom:25px}.nav{position:sticky;top:0;bottom:auto;border:1px solid var(--line);border-radius:14px;max-width:1010px;margin:0 auto 17px}.nav button{max-width:none}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="mark">CP</div><div><strong>Crystal Pro</strong><small>Business workspace</small></div></div><div class="header-right" id="todayLabel"></div></header>
+<nav class="nav">
+<button class="active" data-page="home"><span>⌂</span>Home</button>
+<button data-page="clients"><span>♙</span>Clients</button>
+<button data-page="schedule"><span>▦</span>Schedule</button>
+<button data-page="jobs"><span>✳</span>Jobs</button>
+<button data-page="money"><span>↗</span>Money</button>
+<button data-page="more"><span>•••</span>More</button>
+</nav>
+<main>
+<section class="page active" id="home">
+<div class="eyebrow">Overview</div><h1>Good work starts organized.</h1><p class="sub">Your business at a glance.</p>
+<div class="balance"><div><small>Available business balance</small><strong id="homeBalance">0 DT</strong><p id="balanceNote">Collected income − expenses − transfers to Mom</p></div><span class="balancepill">Lifetime</span></div>
+<div class="grid">
+<div class="metric"><small>Jobs this week</small><strong id="homeJobs">0</strong></div>
+<div class="metric green"><small>Collected this month</small><strong id="homeIncome">0 DT</strong></div>
+<div class="metric red"><small>Still owed</small><strong id="homeOwed">0 DT</strong></div>
+<div class="metric amber"><small>Expenses this month</small><strong id="homeExpenses">0 DT</strong></div>
+</div>
+<div id="attention" class="notice">You're all caught up.</div>
+<div class="panel"><div class="panelhead"><h2>Needs attention</h2><button class="soft tiny" onclick="go('schedule')">Open schedule</button></div><div id="homeDue" class="list"></div></div>
+<div class="panel"><div class="panelhead"><h2>Next up</h2><button class="soft tiny" onclick="go('jobs')">All jobs</button></div><div id="homeUpcoming" class="list"></div></div>
+</section>
+
+<section class="page" id="clients">
+<div class="eyebrow">Relationships</div><div class="row"><div><h1>Clients</h1><p class="sub">Keep customer details in one place.</p></div><button class="primary" onclick="openForm('client')">＋ Add client</button></div>
+<div id="clientList" class="list"></div>
+</section>
+
+<section class="page" id="schedule">
+<div class="eyebrow">Planning</div><div class="row"><div><h1>Schedule</h1><p class="sub">Each service has its own independent reminder.</p></div><button class="primary" onclick="openForm('visit')">＋ Add visit</button></div>
+<div class="panel"><div class="panelhead"><h2>Calendar</h2><div class="actions"><button class="soft tiny" onclick="shiftMonth(-1)">‹</button><button class="soft tiny" onclick="shiftMonth(1)">›</button></div></div><div id="calendarTitle" class="muted" style="margin-bottom:8px"></div><div id="calendar" class="calendar"></div><hr><div class="panelhead"><h2 id="selectedTitle">Selected day</h2><button class="soft tiny" onclick="openForm('visit')">＋ Add here</button></div><div id="selectedDay" class="list"></div></div>
+<div class="split"><div class="panel"><div class="panelhead"><h2>Due / overdue</h2><span class="tag amber">Action needed</span></div><div id="dueVisits" class="list"></div></div><div class="panel"><div class="panelhead"><h2>Upcoming visits</h2></div><div id="upcomingVisits" class="list"></div></div></div>
+<div class="panel"><div class="panelhead"><h2>Paused reminders</h2></div><div id="pausedVisits" class="list"></div></div>
+</section>
+
+<section class="page" id="jobs">
+<div class="eyebrow">Work log</div><div class="row"><div><h1>Jobs</h1><p class="sub">Record work, team and payments.</p></div><button class="primary" onclick="openForm('job')">＋ Add job</button></div>
+<div class="grid"><div class="metric"><small>This week</small><strong id="jobsWeek">0</strong></div><div class="metric red"><small>Outstanding</small><strong id="jobsOwed">0 DT</strong></div></div>
+<div class="filters" id="jobFilters"><button class="active" data-filter="all">All</button><button data-filter="unpaid">Unpaid</button><button data-filter="partial">Part paid</button><button data-filter="paid">Paid</button></div>
+<div id="jobList" class="list"></div>
+</section>
+
+<section class="page" id="money">
+<div class="eyebrow">Cash flow</div><h1>Money</h1><p class="sub">Business cash and Mom's wallet stay separate.</p>
+<div class="balance"><div><small>Business balance · lifetime</small><strong id="moneyBalance">0 DT</strong><p>Does not reset each month.</p></div><span class="balancepill">Running total</span></div>
+<div class="grid"><div class="metric green"><small>Income this month</small><strong id="monthIncome">0 DT</strong></div><div class="metric red"><small>Expenses this month</small><strong id="monthExpenses">0 DT</strong></div><div class="metric amber"><small>Saved for Mom</small><strong id="monthMom">0 DT</strong></div><div class="metric"><small>Monthly movement</small><strong id="monthNet">0 DT</strong></div></div>
+<div class="actions"><button class="primary" onclick="openForm('income')">＋ Income</button><button class="soft" onclick="openForm('expense')">－ Expense</button></div>
+<div class="panel"><div class="panelhead"><h2>Transactions</h2><select id="moneyMonth" style="width:auto;max-width:160px" onchange="renderMoney()"><option value="all">All time</option></select></div><div class="filters" id="moneyFilters"><button class="active" data-moneyfilter="all">All</button><button data-moneyfilter="income">Income</button><button data-moneyfilter="expense">Expenses</button></div><div id="moneyList" class="list"></div></div>
+</section>
+
+<section class="page" id="more">
+<div class="eyebrow">Tools</div><h1>More</h1><p class="sub">Team, reports, Mom's wallet and backups.</p>
+<div class="panel"><div class="panelhead"><h2>Employees</h2><button class="primary tiny" onclick="openForm('employee')">＋ Add employee</button></div><div id="employeeList" class="list"></div></div>
+<div class="panel"><div class="panelhead"><h2>Employee work report</h2><span class="tag green">Monthly</span></div><div class="fieldgrid"><label>Employee<select id="employeeReportSelect" onchange="renderEmployeeReport()"></select></label><label>Month<input id="employeeReportMonth" type="month" onchange="renderEmployeeReport()"></label></div><div class="grid"><div class="metric"><small>Jobs worked</small><strong id="employeeJobsCount">0</strong></div><div class="metric green"><small>Total job value</small><strong id="employeeJobsValue">0 DT</strong></div></div><div id="employeeReportList" class="list"></div></div>
+<div class="panel"><div class="panelhead"><h2>Mom's separate wallet</h2><span class="tag green">Separate balance</span></div><div class="balance"><div><small>Wallet balance</small><strong id="momBalance">0 DT</strong></div></div><div class="actions" style="margin-top:12px"><button class="primary" onclick="openForm('momTransfer')">＋ Save for Mom</button><button class="soft" onclick="openForm('momSpend')">－ Spend from wallet</button></div><div id="momHistory" class="list" style="margin-top:12px"></div></div>
+<div class="panel"><div class="panelhead"><h2>Reports</h2><select id="reportMonth" style="width:auto;max-width:150px" onchange="renderReports()"></select></div><div class="grid"><div class="metric"><small>Job value</small><strong id="reportRevenue">0 DT</strong></div><div class="metric green"><small>Collected</small><strong id="reportCollected">0 DT</strong></div><div class="metric red"><small>Business expenses</small><strong id="reportExpenses">0 DT</strong></div><div class="metric"><small>Net movement</small><strong id="reportNet">0 DT</strong></div></div><div id="reportHistory" class="list"></div></div>
+<div class="panel"><h2>Backup & restore</h2><p class="muted">Export a backup regularly. Restoring replaces the current records on this device.</p><div class="actions"><button class="primary" onclick="exportData()">↓ Export backup</button><button class="soft" onclick="$('restoreFile').click()">↑ Restore backup</button><input id="restoreFile" type="file" accept=".json,application/json" class="hidden" onchange="restoreData(event)"></div><hr><p class="muted">Data is saved in this browser on this device. Keep a backup before changing phones or browsers.</p></div>
+</section>
+</main>
+
+<div class="modalback" id="modalBack" onclick="if(event.target===this)closeModal()"><div class="modal"><div class="modalhead"><h2 id="modalTitle">Add</h2><button class="soft tiny" onclick="closeModal()">✕</button></div><form id="modalForm"></form></div></div>
+<script>
+const $=id=>document.getElementById(id),KEY='crystalProHub_v2',TODAY=()=>iso(new Date());
+let db={clients:[],jobs:[],money:[],visits:[],employees:[]},page='home',jobFilter='all',moneyFilter='all',calDate=new Date(),selectedDate=TODAY(),editing=null,formType=null;
+function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function date(s){let [y,m,d]=String(s||TODAY()).slice(0,10).split('-').map(Number);return new Date(y,m-1,d)}
+function addDays(d,n){let x=new Date(d);x.setDate(x.getDate()+n);return x}
+function fmt(s){return date(s).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'})}
+function cash(n){return (Number(n)||0).toLocaleString(undefined,{maximumFractionDigits:2})+' DT'}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function sum(a,fn){return a.reduce((n,x)=>n+(Number(fn(x))||0),0)}
+function id(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function clientName(cid){return db.clients.find(c=>c.id===cid)?.name||'Unknown client'}
+function save(){localStorage.setItem(KEY,JSON.stringify(db))}
+function load(){
+ try{
+  const raw=localStorage.getItem(KEY);
+  if(raw){const x=JSON.parse(raw);if(x&&Array.isArray(x.clients)&&Array.isArray(x.jobs)&&Array.isArray(x.money)&&Array.isArray(x.visits)){db={...db,...x,employees:Array.isArray(x.employees)?x.employees:[]};let migrated=false;db.jobs.forEach(j=>{if(j.status==='paid'&&Number(j.price)>0&&!db.money.some(m=>m.linkedJobId===j.id&&m.kind==='income')){db.money.push({id:'legacy-'+j.id,linkedJobId:j.id,kind:'income',desc:'Job payment: '+(db.clients.find(c=>c.id===j.clientId)?.name||'Client')+(j.name?' · '+j.name:''),amount:Number(j.price),date:j.date,cat:'Crystal Pro'});migrated=true}});if(migrated)save();return}}
+  const old=JSON.parse(localStorage.getItem('crystalHubV1')||'null');
+  if(old){db={...db,...old,clients:Array.isArray(old.clients)?old.clients:[],jobs:Array.isArray(old.jobs)?old.jobs:[],money:Array.isArray(old.money)?old.money:[],visits:Array.isArray(old.visits)?old.visits:[],employees:[]};save()}
+ }catch(e){console.error('Could not load existing data',e)}
+}
+function go(p){page=p;document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===p));document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===p));render();window.scrollTo(0,0)}
+document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>go(b.dataset.page));
+function node(html){let d=document.createElement('div');d.innerHTML=html.trim();return d.firstElementChild}
+function empty(msg){return node(`<div class="empty">${esc(msg)}</div>`)}
+function showList(id,items,msg){let box=$(id);box.innerHTML='';if(!items.length){box.append(empty(msg));return}items.forEach(x=>box.append(x))}
+function openModal(title,html){$('modalTitle').textContent=title;$('modalForm').innerHTML=html;$('modalBack').classList.add('open')}
+function closeModal(){$('modalBack').classList.remove('open');$('modalForm').innerHTML='';editing=null;formType=null}
+function field(label,name,type='text',value='',required=false,extra=''){return `<label>${label}<input name="${name}" type="${type}" value="${esc(value)}" ${required?'required':''} ${extra}></label>`}
+function selectField(label,name,options,value=''){return `<label>${label}<select name="${name}">${options.map(o=>`<option value="${esc(o[0])}" ${o[0]===value?'selected':''}>${esc(o[1])}</option>`).join('')}</select></label>`}
+function clientOptions(value=''){return [['','Choose client'],...db.clients.map(c=>[c.id,c.name])]}
+function employeeOptions(selected=[]){return db.employees.map(e=>`<label style="display:flex;gap:8px;align-items:center"><input type="checkbox" name="workers" value="${esc(e.id)}" ${selected.includes(e.id)?'checked':''} style="width:auto">${esc(e.name)}</label>`).join('')||'<p class="muted">Add employees in More first.</p>'}
+function openForm(type,record=null){
+ editing=record;formType=type;let html='',title='';
+ if(type==='client'){title=record?'Edit client':'New client';html=field('Business / client name','name','text',record?.name||'',true)+field('Phone','phone','tel',record?.phone||'')+field('Area / address','area','text',record?.area||'')+`<label>Notes<textarea name="note">${esc(record?.note||'')}</textarea></label>`}
+ if(type==='employee'){title=record?'Edit employee':'New employee';html=field('Employee name','name','text',record?.name||'',true)+field('Phone (optional)','phone','tel',record?.phone||'')}
+ if(type==='visit'){title=record?.id?'Edit visit reminder':'New visit reminder';html='<p class="muted">This is a reminder to do the work, not an automatic job. Marking it done schedules the next reminder using the repeat option below.</p>'+selectField('Client','clientId',clientOptions(record?.clientId||''))+field('Service / task','service','text',record?.service||record?.note||'',true)+`<div class="fieldgrid">${field('First due date','date','date',record?.date||selectedDate,true)}${field('Time (optional)','time','time',record?.time||'')}</div>`+selectField('Repeat','repeatType',[['none','One time'],['weekly','Weekly'],['interval','Every X days'],['monthly','Monthly']],record?.repeatType||(record?.repeat?'monthly':'none'))+`<div class="fieldgrid">${field('Every how many days','intervalDays','number',record?.intervalDays||15,false,'min="1" max="365"')}</div><label>Weekly days <small class="muted">(choose one or more)</small><div class="fieldgrid" style="grid-template-columns:repeat(4,1fr)">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map((d,i)=>`<label style="display:flex;gap:5px;align-items:center"><input style="width:auto" type="checkbox" name="days" value="${i+1}" ${(record?.days||[]).includes(i+1)?'checked':''}>${d}</label>`).join('')}</div></label>`}
+ if(type==='job'){title=record?'Edit job':'New job';html=selectField('Client (optional)','clientId',clientOptions(record?.clientId||''))+field('Work description (optional)','name','text',record?.name||'',false)+`<div class="fieldgrid">${field('Date','date','date',record?.date||TODAY(),true)}${field('Total price (DT)','price','number',record?.price??'',true,'min="0" step=".01"')}</div><label>Team members <div style="display:grid;gap:7px;margin-top:7px">${employeeOptions(record?.workerIds||[])}</div></label>`+(record?'<p class="muted">Payments are managed separately from job details. Use the Payment button after saving.</p>':selectField('Payment status','status',[['unpaid','Unpaid'],['paid','Paid in full']],'unpaid'))}
+ if(type==='income'||type==='expense'){title=(record?'Edit ':'Add ')+(type==='income'?'income':'expense');html=field('Description (optional)','desc','text',record?.desc||'',false)+`<div class="fieldgrid">${field('Amount (DT)','amount','number',record?.amount??'',true,'min=".01" step=".01"')}${field('Date','date','date',record?.date||TODAY(),true)}</div>`+selectField('Category','cat',type==='income'?[['Crystal Pro','Crystal Pro'],['Other','Other']]:[['General','General'],['Transport / fuel','Transport / fuel'],['Supplies','Supplies'],['Food','Food'],['Equipment','Equipment'],['Other','Other']],record?.cat||'General')}
+ if(type==='payment'){title='Record partial payment';let remaining=dueFor(record);html=`<p class="muted">Remaining balance: <strong>${cash(remaining)}</strong></p>`+field('Payment amount (DT)','amount','number',remaining,true,`min=".01" max="${remaining}" step=".01"`)+field('Payment date','date','date',TODAY(),true)}
+ if(type==='momTransfer'||type==='momSpend'){title=type==='momTransfer'?'Save money for Mom':"Spend from Mom's wallet";html=field('Description (optional)','desc','text','',false)+`<div class="fieldgrid">${field('Amount (DT)','amount','number','',true,'min=".01" step=".01"')}${field('Date','date','date',TODAY(),true)}</div>`}
+ html+=`<div class="formactions"><button class="primary" type="submit">Save</button><button class="soft" type="button" onclick="closeModal()">Cancel</button></div>`;
+ openModal(title,html);
+ $('modalForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.currentTarget),v=k=>String(f.get(k)||'').trim();
+ if(type==='client'){let x={id:record?.id||id(),name:v('name'),phone:v('phone'),area:v('area'),note:v('note')};if(record)db.clients=db.clients.map(c=>c.id===x.id?x:c);else db.clients.push(x)}
+ if(type==='employee'){let x={id:record?.id||id(),name:v('name'),phone:v('phone')};if(record)db.employees=db.employees.map(c=>c.id===x.id?x:c);else db.employees.push(x)}
+ if(type==='visit'){if(!v('clientId')){alert('Choose a client.');return}let rt=v('repeatType'),days=f.getAll('days').map(Number);if(rt==='weekly'&&!days.length){alert('Choose at least one weekday.');return}let x={...(record||{}),id:record?.id||id(),clientId:v('clientId'),service:v('service'),note:v('service'),date:v('date'),time:v('time'),repeatType:rt,intervalDays:rt==='interval'?Math.max(1,Math.min(365,Number(v('intervalDays'))||15)):null,days:rt==='weekly'?days:[],active:record?.active!==false,lastCompletedDate:record?.lastCompletedDate||null,completedDates:record?.completedDates||[]};if(record?.id)db.visits=db.visits.map(a=>a.id===x.id?x:a);else db.visits.push(x)}
+ if(type==='job'){let x={...(record||{}),id:record?.id||id(),clientId:v('clientId'),name:v('name'),date:v('date'),price:Number(v('price')),workerIds:f.getAll('workers'),status:record?.id?(record.status||'unpaid'):v('status')};if(record?.id)db.jobs=db.jobs.map(a=>a.id===x.id?x:a);else db.jobs.push(x);syncJobPayment(x)}
+ if(type==='payment'){let a=Number(v('amount')),remaining=dueFor(record);if(!Number.isFinite(a)||a<=0||a>remaining){alert('Enter an amount up to the remaining balance.');return}db.money.push({id:id(),kind:'income',linkedJobId:record.id,desc:'Payment: '+clientName(record.clientId)+' · '+(record.name||'Cleaning job'),amount:a,date:v('date'),cat:'Crystal Pro'});record.status=jobState(record)}
+ if(type==='income'||type==='expense'){let x={id:record?.id||id(),kind:type,desc:v('desc'),amount:Number(v('amount')),date:v('date'),cat:v('cat')};if(record?.id)db.money=db.money.map(m=>m.id===x.id?x:m);else db.money.push(x)}
+ if(type==='momTransfer'){db.money.push({id:id(),kind:'expense',momWalletType:'transfer',desc:v('desc'),amount:Number(v('amount')),date:v('date'),cat:'Mom wallet transfer'})}
+ if(type==='momSpend'){let a=Number(v('amount'));if(a>momWalletBalance()){alert('Amount is higher than Mom wallet balance.');return}db.money.push({id:id(),kind:'expense',momWalletType:'spend',desc:v('desc'),amount:a,date:v('date'),cat:'Mom wallet spending'})}
+ save();closeModal();render();
+ };
+}
+function syncJobPayment(j){if(j.status!=='paid'||Number(j.price)<=0)return;let linked=db.money.filter(x=>x.linkedJobId===j.id&&x.kind==='income'),received=sum(linked,x=>x.amount),remaining=Math.max(0,Number(j.price)-received);if(remaining>0)db.money.push({id:id(),linkedJobId:j.id,kind:'income',desc:'Job payment: '+clientName(j.clientId)+' · '+j.name,amount:remaining,date:j.date,cat:'Crystal Pro'});}
+function paidFor(j){return sum(db.money.filter(x=>x.linkedJobId===j.id&&x.kind==='income'),x=>x.amount)}
+function dueFor(j){return Math.max(0,Number(j.price||0)-paidFor(j))}
+function jobState(j){let p=paidFor(j),d=dueFor(j);return d<=0&&Number(j.price)>0?'paid':p>0?'partial':'unpaid'}
+function markPaid(j){let remaining=dueFor(j);if(remaining<=0)return;if(!confirm('Mark this job as paid? Record '+cash(remaining)+' as received today.'))return;db.money.push({id:id(),kind:'income',linkedJobId:j.id,desc:'Payment: '+clientName(j.clientId)+' · '+(j.name||'Cleaning job'),amount:remaining,date:TODAY(),cat:'Crystal Pro'});j.status='paid';save();render()}
+function deleteJob(j){if(!confirm('Delete this job and its linked payment records?'))return;db.jobs=db.jobs.filter(x=>x.id!==j.id);db.money=db.money.filter(x=>x.linkedJobId!==j.id);save();render()}
+function bindJobCard(j){let e=node(`<article class="item"><div class="itemtop"><div><div class="itemname">${esc(j.name||'Cleaning job')} · ${esc(clientName(j.clientId))}</div><div class="itemmeta">${fmt(j.date)}</div><span class="tag ${jobState(j)==='paid'?'green':jobState(j)==='partial'?'amber':'red'}">${jobState(j).toUpperCase()}</span></div><div class="amount">${cash(j.price)}</div></div><div class="itemmeta">Collected ${cash(paidFor(j))} · Remaining ${cash(dueFor(j))}</div><div class="itemactions">${dueFor(j)>0?'<button class="good" data-a="pay">✓ Mark paid</button><button data-a="partial">＋ Partial payment</button>':''}<button data-a="edit">Edit</button><button data-a="delete">Delete</button></div></article>`);e.querySelector('[data-a=pay]')?.addEventListener('click',()=>markPaid(j));e.querySelector('[data-a=partial]')?.addEventListener('click',()=>openForm('payment',j));e.querySelector('[data-a=edit]').onclick=()=>openForm('job',j);e.querySelector('[data-a=delete]').onclick=()=>deleteJob(j);return e}
+
+function clientHistory(c){
+ let jobs=db.jobs.filter(j=>j.clientId===c.id).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+ let total=sum(jobs,j=>j.price),collected=sum(jobs,paidFor),outstanding=sum(jobs,dueFor);
+ let html=`<div class="itemmeta">${esc([c.phone,c.area].filter(Boolean).join(' · ')||'No contact details')}</div>
+ <div class="history-summary">
+  <div class="history-stat"><small>Total jobs</small><strong>${jobs.length}</strong></div>
+  <div class="history-stat"><small>Total job value</small><strong>${cash(total)}</strong></div>
+  <div class="history-stat"><small>Collected</small><strong>${cash(collected)}</strong></div>
+  <div class="history-stat"><small>Still owed</small><strong>${cash(outstanding)}</strong></div>
+ </div>
+ ${c.note?`<p class="muted">${esc(c.note)}</p>`:''}
+ <h3>Cleaning history</h3>`;
+ if(!jobs.length) html+=`<div class="empty">No jobs recorded for this client yet.</div>`;
+ else html+=jobs.map(j=>{
+   let state=jobState(j),status=state==='paid'?'PAID':state==='partial'?'PARTIALLY PAID':'UNPAID';
+   let workers=(j.workerIds||[]).map(id=>db.employees.find(e=>e.id===id)?.name).filter(Boolean).join(', ');
+   return `<div class="history-row">
+    <div><strong>${fmt(j.date)}</strong><small>${esc(j.name||'Cleaning job')}${workers?' · Team: '+esc(workers):''}</small><small>${status} · Collected ${cash(paidFor(j))} · Remaining ${cash(dueFor(j))}</small></div>
+    <strong>${cash(j.price)}</strong>
+   </div>`;
+ }).join('');
+ openModal(c.name,html+`<div class="formactions"><button type="button" class="primary" onclick="closeModal()">Close</button></div>`);
+}
+function clientCard(c){
+ let jobs=db.jobs.filter(j=>j.clientId===c.id),owed=sum(jobs,dueFor);
+ let e=node(`<article class="item" style="cursor:pointer" title="Open client history">
+ <div class="itemtop"><div><div class="itemname">${esc(c.name)}</div><div class="itemmeta">${esc([c.phone,c.area].filter(Boolean).join(' · ')||'No contact details')}</div></div><span class="tag">${jobs.length} jobs</span></div>
+ <div class="itemmeta">Outstanding: ${cash(owed)}${c.note?' · '+esc(c.note):''}</div>
+ <div class="itemactions"><button class="good" data-a="visit">＋ Schedule service</button><button data-a="history">History</button><button data-a="edit">Edit</button><button data-a="delete">Delete</button></div></article>`);
+ e.addEventListener('click',ev=>{if(!ev.target.closest('button'))clientHistory(c)});
+ e.querySelector('[data-a=history]').onclick=ev=>{ev.stopPropagation();clientHistory(c)};
+ e.querySelector('[data-a=visit]').onclick=ev=>{ev.stopPropagation();openForm('visit',{clientId:c.id,date:TODAY(),repeatType:'none',active:true})};
+ e.querySelector('[data-a=edit]').onclick=ev=>{ev.stopPropagation();openForm('client',c)};
+ e.querySelector('[data-a=delete]').onclick=ev=>{ev.stopPropagation();if(confirm('Delete client profile? Existing jobs and reminders will remain.')){db.clients=db.clients.filter(x=>x.id!==c.id);save();render()}};
+ return e;
+}
+function visitOccurrence(v){
+ if(v.active===false)return null;let type=v.repeatType||(v.repeat?'monthly':'none'),start=date(v.date),anchor=v.lastCompletedDate?date(v.lastCompletedDate):addDays(start,-1),occ;
+ if(type==='none')occ=v.lastCompletedDate?null:v.date;
+ else if(type==='interval')occ=v.lastCompletedDate?iso(addDays(date(v.lastCompletedDate),Math.max(1,Number(v.intervalDays)||15))):v.date;
+ else if(type==='weekly'){let days=Array.isArray(v.days)&&v.days.length?v.days:[(start.getDay()+6)%7+1],cur=addDays(anchor,1);for(let i=0;i<370;i++,cur=addDays(cur,1)){if(days.includes((cur.getDay()+6)%7+1)){occ=iso(cur);break}}}
+ else {let cur=addDays(anchor,1);for(let i=0;i<400;i++,cur=addDays(cur,1)){let last=new Date(cur.getFullYear(),cur.getMonth()+1,0).getDate();if(cur.getDate()===Math.min(start.getDate(),last)){occ=iso(cur);break}}}
+ return occ?{...v,occ}:null;
+}
+function visitCard(v){let occ=v.occ||visitOccurrence(v)?.occ||v.date,late=occ<TODAY(),service=v.service||v.note||'Cleaning visit';let e=node(`<article class="item"><div class="itemtop"><div><div class="itemname">${esc(clientName(v.clientId))} · ${esc(service)}</div><div class="itemmeta">${fmt(occ)}${v.time?' · '+esc(v.time):''}</div><span class="tag ${late?'red':'amber'}">${late?'OVERDUE':(v.repeatType==='none'?'ONE TIME':String(v.repeatType||'repeat').toUpperCase())}</span></div></div><div class="itemactions">${v.active!==false?'<button class="good" data-a="done">✓ Mark done</button>':''}<button data-a="edit">Edit</button><button data-a="pause">${v.active===false?'Resume':'Pause'}</button><button data-a="delete">Delete</button></div></article>`);e.querySelector('[data-a=done]')?.addEventListener('click',()=>{let saved=db.visits.find(x=>x.id===v.id);if(!saved)return;let completed=TODAY();saved.lastCompletedDate=completed;saved.completedDates=Array.isArray(saved.completedDates)?saved.completedDates:[];if(!saved.completedDates.some(x=>x.scheduledDate===occ&&x.date===completed))saved.completedDates.push({date:completed,scheduledDate:occ,service:saved.service||saved.note||''});if((saved.repeatType||(saved.repeat?'monthly':'none'))==='none')saved.active=false;save();render()});e.querySelector('[data-a=edit]').onclick=()=>openForm('visit',v);e.querySelector('[data-a=pause]').onclick=()=>{let saved=db.visits.find(x=>x.id===v.id);if(!saved)return;saved.active=saved.active===false;save();render()};e.querySelector('[data-a=delete]').onclick=()=>{if(confirm('Delete this service reminder?')){db.visits=db.visits.filter(x=>x.id!==v.id);save();render()}};return e}
+function allVisitOccurrences(){return db.visits.map(visitOccurrence).filter(Boolean)}
+function dueVisits(){return allVisitOccurrences().filter(v=>v.occ<=TODAY()).sort((a,b)=>a.occ.localeCompare(b.occ))}
+function employeeCard(e){let x=node(`<article class="item"><div class="itemtop"><div><div class="itemname">${esc(e.name)}</div><div class="itemmeta">${esc(e.phone||'')}</div></div></div><div class="itemactions"><button data-a="edit">Edit</button><button data-a="delete">Delete</button></div></article>`);x.querySelector('[data-a=edit]').onclick=()=>openForm('employee',e);x.querySelector('[data-a=delete]').onclick=()=>{if(confirm('Delete employee? Past job records remain.')){db.employees=db.employees.filter(y=>y.id!==e.id);save();render()}};return x}
+function momWalletBalance(){let legacy=sum(db.money.filter(x=>x.kind==='expense'&&x.cat==='For Mom / Savings'&&!x.momWalletType),x=>x.amount);return legacy+sum(db.money.filter(x=>x.momWalletType==='transfer'),x=>x.amount)-sum(db.money.filter(x=>x.momWalletType==='spend'),x=>x.amount)}
+function isTransfer(x){return x.momWalletType==='transfer'||(x.kind==='expense'&&x.cat==='For Mom / Savings'&&!x.momWalletType)}
+function isMomSpend(x){return x.momWalletType==='spend'}
+function isBusinessExpense(x){return x.kind==='expense'&&!isTransfer(x)&&!isMomSpend(x)}
+function businessBalance(){return sum(db.money.filter(x=>x.kind==='income'),x=>x.amount)-sum(db.money.filter(isBusinessExpense),x=>x.amount)-sum(db.money.filter(isTransfer),x=>x.amount)}
+function monthMoney(m){let a=db.money.filter(x=>(x.date||'').startsWith(m));let income=sum(a.filter(x=>x.kind==='income'),x=>x.amount),expenses=sum(a.filter(isBusinessExpense),x=>x.amount),mom=sum(a.filter(isTransfer),x=>x.amount);return {income,expenses,mom,net:income-expenses-mom}}
+function moneyCard(x){let typ=x.momWalletType==='transfer'?'SAVED FOR MOM':x.momWalletType==='spend'?'MOM WALLET SPEND':x.kind.toUpperCase(),sign=x.kind==='income'?'+':'−';let e=node(`<article class="item"><div class="itemtop"><div><div class="itemname">${esc(x.desc||'No description')}</div><div class="itemmeta">${fmt(x.date)} · ${esc(x.cat||'Other')} · ${typ}</div></div><div class="amount">${sign}${cash(x.amount)}</div></div>${x.linkedJobId?'<span class="tag green">JOB PAYMENT</span>':''}</article>`);if(!x.linkedJobId&&!x.momWalletType&&!(x.cat==='For Mom / Savings')){let a=node('<div class="itemactions"><button data-a="edit">Edit</button><button data-a="delete">Delete</button></div>');a.querySelector('[data-a=edit]').onclick=()=>openForm(x.kind,x);a.querySelector('[data-a=delete]').onclick=()=>{if(confirm('Delete this transaction?')){db.money=db.money.filter(m=>m.id!==x.id);save();render()}};e.append(a)}return e}
+function renderMoney(){let months=[...new Set(db.money.map(x=>(x.date||'').slice(0,7)).filter(Boolean))].sort().reverse(),sel=$('moneyMonth').value||'all';$('moneyMonth').innerHTML='<option value="all">All time</option>'+months.map(m=>`<option value="${m}">${m}</option>`).join('');$('moneyMonth').value=months.includes(sel)||sel==='all'?sel:'all';let rows=db.money.filter(x=>($('moneyMonth').value==='all'||(x.date||'').startsWith($('moneyMonth').value))&&(moneyFilter==='all'||(moneyFilter==='expense'?x.kind==='expense'&&!x.momWalletType:x.kind==='income'))).sort((a,b)=>(b.date||'').localeCompare(a.date||''));showList('moneyList',rows.map(moneyCard),'No transactions yet.')}
+document.querySelectorAll('[data-moneyfilter]').forEach(b=>b.onclick=()=>{moneyFilter=b.dataset.moneyfilter;document.querySelectorAll('[data-moneyfilter]').forEach(x=>x.classList.toggle('active',x===b));renderMoney()});
+document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{jobFilter=b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));renderJobs()});
+function renderJobs(){let jobs=db.jobs.slice().sort((a,b)=>(b.date||'').localeCompare(a.date||''));if(jobFilter!=='all')jobs=jobs.filter(j=>jobState(j)===jobFilter);showList('jobList',jobs.map(bindJobCard),'No jobs match this filter.');$('jobsWeek').textContent=db.jobs.filter(j=>{let d=date(j.date),now=date(TODAY()),start=addDays(now,-((now.getDay()+6)%7)),end=addDays(start,7);return d>=start&&d<end}).length;$('jobsOwed').textContent=cash(sum(db.jobs,dueFor))}
+function drawCalendar(){let y=calDate.getFullYear(),m=calDate.getMonth(),first=new Date(y,m,1),offset=(first.getDay()+6)%7,days=new Date(y,m+1,0).getDate();$('calendarTitle').textContent=calDate.toLocaleDateString(undefined,{month:'long',year:'numeric'});let cal=$('calendar');cal.innerHTML='';['M','T','W','T','F','S','S'].forEach(d=>cal.append(node(`<div class="weekday">${d}</div>`)));let events=allVisitOccurrences();for(let i=0;i<42;i++){let n=i-offset+1,day=n<1?new Date(y,m-1,new Date(y,m,0).getDate()+n):n>days?new Date(y,m+1,n-days):new Date(y,m,n),s=iso(day),dim=n<1||n>days,has=events.some(v=>v.occ===s)||db.jobs.some(j=>j.date===s);let b=node(`<button class="calday ${dim?'dim':''} ${s===selectedDate?'selected':''} ${s===TODAY()?'today':''}">${day.getDate()}${has?'<div class="caldot"></div>':''}</button>`);b.onclick=()=>{selectedDate=s;drawCalendar()};cal.append(b)}$('selectedTitle').textContent=fmt(selectedDate);let rows=[...db.jobs.filter(j=>j.date===selectedDate).map(j=>({type:'job',x:j})),...events.filter(v=>v.occ===selectedDate).map(v=>({type:'visit',x:v}))];showList('selectedDay',rows.map(r=>r.type==='job'?bindJobCard(r.x):visitCard(r.x)),'Nothing planned for this day.')}
+function shiftMonth(n){calDate=new Date(calDate.getFullYear(),calDate.getMonth()+n,1);drawCalendar()}
+function renderSchedule(){drawCalendar();let due=dueVisits();showList('dueVisits',due.map(visitCard),'No due or overdue visits.');let up=allVisitOccurrences().filter(v=>v.occ>TODAY()).sort((a,b)=>a.occ.localeCompare(b.occ)).slice(0,12);showList('upcomingVisits',up.map(visitCard),'No upcoming reminders.');showList('pausedVisits',db.visits.filter(v=>v.active===false).map(visitCard),'No paused reminders.')}
+function renderEmployeeReport(){
+ const sel=$('employeeReportSelect'),month=$('employeeReportMonth');
+ if(!sel||!month)return;
+ const old=sel.value;sel.innerHTML='<option value="all">All employees</option>'+db.employees.slice().sort((a,b)=>a.name.localeCompare(b.name)).map(e=>`<option value="${esc(e.id)}">${esc(e.name)}</option>`).join('');
+ if([...sel.options].some(o=>o.value===old))sel.value=old;
+ if(!month.value)month.value=TODAY().slice(0,7);
+ const m=month.value,emp=sel.value;
+ const rows=db.jobs.filter(j=>(j.date||'').startsWith(m)&&Array.isArray(j.workerIds)&&(emp==='all'?j.workerIds.length>0:j.workerIds.includes(emp))).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+ $('employeeJobsCount').textContent=rows.length;$('employeeJobsValue').textContent=cash(sum(rows,j=>j.price));
+ const cards=rows.map(j=>{const names=(j.workerIds||[]).map(id=>db.employees.find(e=>e.id===id)?.name).filter(Boolean).join(', ');return node(`<article class="item"><div class="itemtop"><div><div class="itemname">${esc(j.name||'Cleaning job')} · ${esc(clientName(j.clientId))}</div><div class="itemmeta">${fmt(j.date)} · Team: ${esc(names||'Employee record unavailable')}</div></div><div class="amount">${cash(j.price)}</div></div><span class="tag ${jobState(j)==='paid'?'green':jobState(j)==='partial'?'amber':'red'}">${jobState(j).toUpperCase()}</span></article>`)});
+ showList('employeeReportList',cards,'No jobs recorded for this employee in this month.');
+}
+function renderReports(){let m=$('reportMonth').value||TODAY().slice(0,7),rows=db.money.filter(x=>(x.date||'').startsWith(m)),jobs=db.jobs.filter(j=>(j.date||'').startsWith(m)),tot=monthMoney(m);$('reportRevenue').textContent=cash(sum(jobs,j=>j.price));$('reportCollected').textContent=cash(tot.income);$('reportExpenses').textContent=cash(tot.expenses);$('reportNet').textContent=cash(tot.net);let months=[...new Set([...db.money.map(x=>(x.date||'').slice(0,7)),...db.jobs.map(x=>(x.date||'').slice(0,7))].filter(Boolean))].sort().reverse();$('reportMonth').innerHTML=months.map(x=>`<option value="${x}">${x}</option>`).join('')||`<option value="${m}">${m}</option>`;$('reportMonth').value=m;let list=months.map(x=>{let t=monthMoney(x),jv=sum(db.jobs.filter(j=>(j.date||'').startsWith(x)),j=>j.price);return node(`<article class="item"><div class="itemtop"><div class="itemname">${x}</div><div class="amount">${cash(t.net)}</div></div><div class="itemmeta">Job value ${cash(jv)} · Collected ${cash(t.income)} · Expenses ${cash(t.expenses)} · Mom ${cash(t.mom)}</div></article>`)});showList('reportHistory',list,'No history yet.')}
+function render(){
+ let m=TODAY().slice(0,7),t=monthMoney(m),bal=businessBalance(),due=dueVisits(),weekStart=addDays(date(TODAY()),-((date(TODAY()).getDay()+6)%7)),weekEnd=addDays(weekStart,7);
+ $('todayLabel').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'});
+ $('homeBalance').textContent=cash(bal);$('moneyBalance').textContent=cash(bal);$('balanceNote').textContent=`${cash(sum(db.money.filter(x=>x.kind==='income'),x=>x.amount))} collected − ${cash(sum(db.money.filter(isBusinessExpense),x=>x.amount))} operating costs − ${cash(sum(db.money.filter(isTransfer),x=>x.amount))} for Mom`;
+ $('homeJobs').textContent=db.jobs.filter(j=>date(j.date)>=weekStart&&date(j.date)<weekEnd).length;$('homeIncome').textContent=cash(t.income);$('homeOwed').textContent=cash(sum(db.jobs,dueFor));$('homeExpenses').textContent=cash(t.expenses);
+ $('monthIncome').textContent=cash(t.income);$('monthExpenses').textContent=cash(t.expenses);$('monthMom').textContent=cash(t.mom);$('monthNet').textContent=cash(t.net);$('momBalance').textContent=cash(momWalletBalance());
+ $('attention').textContent=due.length?`${due.length} visit${due.length===1?'':'s'} need attention. Overdue visits remain here until you mark them done.`:'No overdue visits. You are all caught up.';
+ showList('homeDue',due.slice(0,5).map(visitCard),'No overdue visits.');let upcoming=[...db.jobs.filter(j=>j.date>=TODAY()).map(j=>({d:j.date,k:'j',x:j})),...allVisitOccurrences().filter(v=>v.occ>=TODAY()).map(v=>({d:v.occ,k:'v',x:v}))].sort((a,b)=>a.d.localeCompare(b.d)).slice(0,7);showList('homeUpcoming',upcoming.map(x=>x.k==='j'?bindJobCard(x.x):visitCard(x.x)),'No upcoming work scheduled.');
+ showList('clientList',db.clients.slice().sort((a,b)=>a.name.localeCompare(b.name)).map(clientCard),'No clients yet. Add your first client.');renderJobs();renderSchedule();renderMoney();showList('employeeList',db.employees.map(employeeCard),'No employees added yet.');renderEmployeeReport();let moms=db.money.filter(x=>x.momWalletType==='transfer'||x.momWalletType==='spend'||(x.cat==='For Mom / Savings'&&!x.momWalletType)).sort((a,b)=>(b.date||'').localeCompare(a.date||''));showList('momHistory',moms.map(moneyCard),'No Mom wallet activity yet.');renderReports();
+}
+function exportData(){let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a'),url=URL.createObjectURL(blob);a.href=url;a.download='crystal-pro-backup-'+TODAY()+'.json';a.click();URL.revokeObjectURL(url)}
+async function restoreData(e){try{let x=JSON.parse(await e.target.files[0].text());if(!['clients','jobs','money','visits'].every(k=>Array.isArray(x[k])))throw Error();if(confirm('Restore this backup? Current records will be replaced.')){db={...x,employees:Array.isArray(x.employees)?x.employees:[]};save();render();alert('Backup restored.')}}catch(_){alert('This backup file is not valid.')}e.target.value=''}
+load();render();$('reportMonth').value=TODAY().slice(0,7);
+if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(err=>console.warn('Offline setup unavailable',err)));}
+</script>
+</body></html>
